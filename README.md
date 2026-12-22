@@ -1,2 +1,30 @@
-# app-json-schema-editor
-Create, edit and validate JSON Schemas directly in the browser
+# JSON Schema Editor
+
+Edit a JSON Schema and an instance side by side or load two UTF-8 files.
+**Validate** lists the failed keyword, both JSON pointers and the explanation.
+The sample deliberately violates the minimum. Change the quantity to 1 to fix
+it. Export either input separately. References must resolve locally.
+
+![Example screen](docs/example.png)
+
+## Run in SAP
+
+Install the following dependencies with abapGit, then this repository in its
+own package. The links point to the revisions used for verification.
+
+- [abap2UI5](https://github.com/abap2UI5/abap2UI5/tree/24a7703b76542c03cdf1b88826843f39f2b34adf)
+- [ui-toolkit](https://github.com/abap2UI5-addons/ui-toolkit/tree/c5ce28796af47fb71d4bfbec6ece95b40ee49ef9)
+- [abap-json-schema](https://github.com/abap-util/abap-json-schema/tree/d85adbc8bb02ed6024ee912aa535e80c6810305b)
+
+Open `?app_start=z2ui5_cl_jsch_editor` on your abap2UI5 endpoint.
+Choose **Example** to replace the current work with the sample. Edits live
+in the current app session. Download your work before leaving. Uploaded files
+are processed on your ABAP system. Use trusted inputs only.
+
+## Development
+
+Run `npm ci` and `npm test` with Node.js 22 and Git. The scripts fetch
+the revisions in [.github/upstream.json](.github/upstream.json) under
+`.deps`, check Standard ABAP 7.50 syntax and UI5 controls, and run the
+app's ABAP Unit tests on the transpiled framework. Run `npm run test:unit`
+to repeat just the ABAP tests.
